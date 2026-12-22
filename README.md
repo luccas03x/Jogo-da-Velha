@@ -13,7 +13,7 @@
 
 ## 📌 Sobre o projeto
 
-O **Jogo da Velha com ESP32** foi originalmente feito na na placa **ESP32-2432S028R**, conhecida como *Cheap Yellow Display*, que já vem com uma tela colorida de 2,8 polegadas sensível ao toque. Esse é um projeto de A3 da Universidade São Judas Tadeu de 2025.
+O **Jogo da Velha com ESP32** foi originalmente feito na na placa **ESP32-2432S028R**, conhecida como *Cheap Yellow Display*, que já vem com uma tela colorida de 2,8 polegadas sensível ao toque. Esse é um projeto de A3 da **Universidade São Judas Tadeu** de **2025**.
 
 O jogo tem:
 
