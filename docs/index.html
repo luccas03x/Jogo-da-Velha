@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jogo da velha</title>
 <meta name="description" content="Jogo da velha para jogar no navegador, contra outra pessoa ou contra a IA.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -17,6 +19,14 @@
     <div class="pick">
       <button id="pickX" class="X" aria-label="Jogar com X" aria-pressed="true"><svg viewBox="0 0 100 100"><path d="M18 18 82 82M82 18 18 82"/></svg></button>
       <button id="pickO" class="O" aria-label="Jogar com O" aria-pressed="false"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="34"/></svg></button>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Dificuldade da IA</legend>
+    <div class="level">
+      <button id="facil" aria-pressed="false">Fácil</button>
+      <button id="medio" aria-pressed="true">Médio</button>
+      <button id="dificil" aria-pressed="false">Difícil</button>
     </div>
   </fieldset>
   <div class="modes">

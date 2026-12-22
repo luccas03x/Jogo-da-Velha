@@ -6,10 +6,12 @@ const MARK = {
   X: '<svg class="X" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M18 18 82 82"/><path pathLength="1" d="M82 18 18 82"/></svg>',
   O: '<svg class="O" viewBox="0 0 100 100" aria-hidden="true"><circle pathLength="1" cx="50" cy="50" r="34" transform="rotate(-90 50 50)"/></svg>'
 };
+// Chance de a IA jogar em uma casa sorteada em vez de usar o minimax.
+const LEVELS = { facil: .75, medio: .3, dificil: 0 };
 const AI_DELAY = 700, ROUND_DELAY = 2000;
 
 // Estado do jogo. O jogador 1 usa S.me; o jogador 2 (ou a IA) usa o outro símbolo.
-let S = { view: 'menu', me: 'X', ai: true, board: Array(9).fill(''), turn: 'X', score: [0, 0], over: null };
+let S = { view: 'menu', me: 'X', ai: true, level: 'medio', board: Array(9).fill(''), turn: 'X', score: [0, 0], over: null };
 let timer;
 
 const other = s => s === 'X' ? 'O' : 'X';
@@ -43,6 +45,13 @@ function aiMove(b, ai) {
   return move;
 }
 
+// A IA com a dificuldade escolhida: no difícil, usa sempre o minimax.
+function aiPlay(b, ai, level) {
+  if (Math.random() >= LEVELS[level]) return aiMove(b, ai);
+  const free = b.map((s, i) => s ? -1 : i).filter(i => i >= 0);
+  return free[Math.floor(Math.random() * free.length)];
+}
+
 function play(i) {
   if (S.over || S.board[i]) return;
   const s = S.turn, b = S.board;
@@ -59,7 +68,7 @@ function next() {
   render();
   if (S.view !== 'game') return;
   if (S.over) timer = setTimeout(newRound, ROUND_DELAY);
-  else if (aiTurn()) timer = setTimeout(() => play(aiMove(S.board, S.turn)), AI_DELAY);
+  else if (aiTurn()) timer = setTimeout(() => play(aiPlay(S.board, S.turn, S.level)), AI_DELAY);
 }
 
 function message() {
@@ -75,6 +84,7 @@ function render() {
   $('menu').hidden = S.view !== 'menu';
   $('game').hidden = S.view !== 'game';
   for (const s of 'XO') $('pick' + s).setAttribute('aria-pressed', S.me === s);
+  for (const l in LEVELS) $(l).setAttribute('aria-pressed', S.level === l);
   const names = S.ai ? ['Você', 'IA'] : ['Jogador 1', 'Jogador 2'];
   [S.me, other(S.me)].forEach((s, n) => {
     const p = $('p' + n);
@@ -129,6 +139,15 @@ for (const s of 'XO') $('pick' + s).onclick = () => {
   try { localStorage.setItem('velha-simbolo', s); } catch {}
   render();
 };
+for (const l in LEVELS) $(l).onclick = () => {
+  S.level = l;
+  try { localStorage.setItem('velha-dificuldade', l); } catch {}
+  render();
+};
+try {
+  const l = localStorage.getItem('velha-dificuldade');
+  if (Object.hasOwn(LEVELS, l)) S.level = l;
+} catch {}
 try { if (localStorage.getItem('velha-simbolo') === 'O') S.me = 'O'; } catch {}
 
 next();
