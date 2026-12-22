@@ -70,7 +70,7 @@ O **ESP32** é um microcontrolador: um computador bem pequeno e barato, em um ú
 
 ## 🌐 Versão web
 
-O jogo original precisa da placa para funcionar. Para dar para jogar sem ela, a pasta [`docs/`](docs/) tem uma **versão web**, com os mesmos modos, as mesmas regras e a mesma IA, passada de C para JavaScript, mais o ajuste de dificuldade. A interface é nova, feita para o navegador, e funciona no celular e no computador, em tema claro e escuro.
+O jogo original precisa da placa para funcionar. Para dar para jogar sem ela, a pasta [`docs/`](docs/) tem uma **versão web**, com os mesmos modos, as mesmas regras e a mesma IA, passada de C para JavaScript, mais o ajuste de dificuldade, que **só existe na versão web**: no ESP32, a IA joga sempre no nível difícil. A interface é nova, feita para o navegador, e funciona no celular e no computador, em tema claro e escuro.
 
 É só abrir o [link do jogo](https://luccas03x.github.io/Jogo-da-Velha-ESP32/). Para rodar localmente, basta abrir o `docs/index.html` no navegador.
 
@@ -135,4 +135,4 @@ Em **2026** eu voltei a este projeto, consertei um bug que existia há tempos no
 
 - **Falha ao voltar para o menu.** O timer da IA era apagado ao sair da partida, mas o ponteiro `ai_timer` continuava guardando o endereço antigo. Depois de jogar contra a IA e, em seguida, no modo de dois jogadores, o mesmo timer era apagado duas vezes, o que podia travar o jogo. Agora o ponteiro volta para `NULL` assim que o timer é apagado.
 - **Versão web.** O jogo ganhou uma versão para o navegador, com uma interface nova, para dar para jogar sem a placa.
-- **Ajuste de dificuldade.** Na versão web, a IA tem três níveis: fácil, médio e difícil.
+- **Ajuste de dificuldade.** Na versão web, a IA tem três níveis: fácil, médio e difícil. O **Claude** me ajudou a fazer esse ajuste. No ESP32, a IA continua como no projeto original, sempre no nível difícil.
