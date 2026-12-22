@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jogo da velha</title>
+<meta name="description" content="Jogo da velha para jogar no navegador, contra outra pessoa ou contra a IA.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section id="menu">
+  <h1>Jogo da velha</h1>
+  <fieldset>
+    <legend>Escolha seu símbolo</legend>
+    <div class="pick">
+      <button id="pickX" class="X" aria-label="Jogar com X" aria-pressed="true"><svg viewBox="0 0 100 100"><path d="M18 18 82 82M82 18 18 82"/></svg></button>
+      <button id="pickO" class="O" aria-label="Jogar com O" aria-pressed="false"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="34"/></svg></button>
+    </div>
+  </fieldset>
+  <div class="modes">
+    <button id="ai">Jogador vs IA</button>
+    <button id="pvp">Jogador vs Jogador</button>
+  </div>
+</section>
+
+<section id="game" hidden>
+  <div class="score">
+    <div id="p0"><i></i><span></span><b></b></div>
+    <div id="p1"><i></i><span></span><b></b></div>
+  </div>
+  <div class="board" id="board" role="group" aria-label="Tabuleiro"></div>
+  <div class="foot"><p id="msg" role="status"></p><button id="home">Menu</button></div>
+</section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
